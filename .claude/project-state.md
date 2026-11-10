@@ -12,11 +12,11 @@ Last updated: 27 Oct 2026, evening, work laptop L1, Claude Code (desktop app). S
 - Repository: github.com/talasilabharat/claude-agent-team (private; GitLab backup http://192.168.1.76:8009/bharat-projects/claude-agent-team.git). Current version 1.3.4 (.claude-plugin\plugin.json). Version family: 1.3.x is this plugin (1.0.x is Timesheet Compliance and 1.2.x is the MIS, never use those).
 - Files: agents\*.md (8), skills\orchestrate, skills\save, skills\version, hooks\hooks.json, context\working-style.md, .claude-plugin\plugin.json and marketplace.json (marketplace name bharat-agents), README.md, CHANGELOG.md, history-archive.zip (old builds 1.0.0 to 1.3.0, byte-identical copies).
 
-### B. Where we stopped (27 Oct 2026, evening)
-- Just finished: released 1.3.4 (the rules and the save/orchestrate commands no longer ask "Save today's work to GitHub?" in projects with the automatic sync; no agent changed); found and fixed why claude.ai never received new versions (see D); claude.ai now shows 1.3.4 and "Sync automatically" is ON.
-- Doing now: nothing on the agents; the memory system is being added to all projects.
-- Waiting on Bharat: nothing.
-- Next steps: at the next session start check that this laptop's own plugin copy updated to 1.3.4 (/version) and that /version works in a NEW Chat and Cowork chat.
+### B. Where we stopped (10 Nov 2026, L1)
+- Doing now: release 1.3.11 = new skill `skills/arena-lite/` (SKILL.md + lite.py). Bharat said "Yes, build arena-lite" (10 Nov) after the plan: 8 helpers by default, one critic + one judge per match, no defend round, word limit, helpers on the cheaper model, inside this plugin. Built locally, NOT pushed: plugin.json 1.3.11 (no BOM checked), version SKILL.md, CHANGELOG line. Simulated test PASSED (calls 14 for 5, 22 for 8; broken verdict re-run; bad sizes refused; writes only .arena-lite). Real 4-helper test running.
+- Waiting on Bharat: the SECOND yes (release checklist step 6) after seeing the exact differences.
+- Next steps: on his yes: commit, secret scan, push, then claude.ai "Check for updates" (plugin-update.md).
+- Measured 10 Nov: one general-purpose helper costs about 62,000 tokens, almost all fixed start-up cost; the number of helpers drives the cost.
 
 ### C. Decisions CONFIRMED by Bharat (newest first)
 27 Oct 2026
@@ -56,6 +56,7 @@ Earlier (README): the repository stays private; release checklist: discuss, conf
 - Two edits were attempted before reading the file first; always read a file before editing.
 
 ### J. Change log (newest first)
+- 10 Nov: 1.3.11 built locally (arena-lite skill, version bump, changelog line); not pushed, waiting for Bharat's second yes.
 - 27 Oct: 1.3.4 (rules and save/orchestrate/README/version text); history\ packed into history-archive.zip; README release steps updated (no zip upload); claude.ai sync repaired and set to automatic.
 - 25 Oct: 1.3.3 (/version), 1.3.2 (tools lists, "discuss, plan, confirm, then build"), 1.3.1 (renumbered), earlier 1.0.0 to 1.3.0 (see CHANGELOG.md).
 
