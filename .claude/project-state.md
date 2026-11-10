@@ -14,8 +14,9 @@ Last updated: 27 Oct 2026, evening, work laptop L1, Claude Code (desktop app). S
 
 ### B. Where we stopped (10 Nov 2026, L1)
 - Doing now: release 1.3.11 = new skill `skills/arena-lite/` (SKILL.md + lite.py). Bharat said "Yes, build arena-lite" (10 Nov) after the plan: 8 helpers by default, one critic + one judge per match, no defend round, word limit, helpers on the cheaper model, inside this plugin. Built locally, NOT pushed: plugin.json 1.3.11 (no BOM checked), version SKILL.md, CHANGELOG line. Simulated test PASSED (calls 14 for 5, 22 for 8; broken verdict re-run; bad sizes refused; writes only .arena-lite). Real 4-helper test running.
-- Waiting on Bharat: the SECOND yes (release checklist step 6) after seeing the exact differences.
-- Next steps: on his yes: commit, secret scan, push, then claude.ai "Check for updates" (plugin-update.md).
+- Done: 1.3.11 released and installed in this Claude account (see J).
+- Waiting on Bharat: nothing.
+- Next steps: within about an hour, start-check.ps1 must show this laptop's Claude on 1.3.11; then a new session has /arena-lite and delivery-team:start. Lesson for plugin-update.md / bootstrap.md: "marketplace present" does not mean "plugin installed": check the plugin list too (not changed yet; rule text needs Bharat's approval).
 - Measured 10 Nov: one general-purpose helper costs about 62,000 tokens, almost all fixed start-up cost; the number of helpers drives the cost.
 
 ### C. Decisions CONFIRMED by Bharat (newest first)
@@ -56,7 +57,7 @@ Earlier (README): the repository stays private; release checklist: discuss, conf
 - Two edits were attempted before reading the file first; always read a file before editing.
 
 ### J. Change log (newest first)
-- 10 Nov: 1.3.11 built locally (arena-lite skill, version bump, changelog line); not pushed, waiting for Bharat's second yes.
+- 10 Nov: 1.3.11 released: Bharat's second yes ("Yes, upload it"); real 4-helper test passed first (10 calls, about 63,000 tokens each); pushed to GitHub as cb65cbe (one plugin.json). claude.ai: Manage marketplaces > Check for updates said "Updated to cb65cbe" (was 8c14722 = 1.3.8). FOUND: this Claude account had the marketplace but the Delivery team plugin was NOT installed (the start skill was missing in sessions). Fix: Discover > filter Source = claude-agent-team > Add > warning "includes components that run code" > Continue (Bharat's yes in chat, 10 Nov) > "Delivery team is installed and ready to use", 1.3.11, 5 skills, 8 agents, switched on. start-check right after: this laptop's Claude still 1.3.10 (the desktop app updates itself within about an hour).
 - 27 Oct: 1.3.4 (rules and save/orchestrate/README/version text); history\ packed into history-archive.zip; README release steps updated (no zip upload); claude.ai sync repaired and set to automatic.
 - 25 Oct: 1.3.3 (/version), 1.3.2 (tools lists, "discuss, plan, confirm, then build"), 1.3.1 (renumbered), earlier 1.0.0 to 1.3.0 (see CHANGELOG.md).
 
