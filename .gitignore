@@ -16,3 +16,5 @@ outputs/
 node_modules/
 __pycache__/
 *.log
+# Project map (graphify): rebuilt on each laptop, never in Git
+graphify-out/
